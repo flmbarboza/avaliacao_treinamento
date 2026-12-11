@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Como avaliar este treinamento? Ferramenta de decisão</title>
-<meta name="description" content="Responda oito perguntas e receba o delineamento de avaliação de treinamento mais adequado, com momentos de coleta, instrumentos, análise e referências acadêmicas.">
+<title>Como avaliar seu treinamento? Ferramenta de decisão</title>
+<meta name="description" content="Responda oito perguntas e receba o delineamento de avaliação de treinamento mais adequado, com momentos de coleta, instrumentos, análise, alinhamento aos ODS, Finanças Sustentáveis e referências acadêmicas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#F4F6F9;--card:#fff;--ink:#17202E;--mute:#5B6678;--line:#D5DBE5;--blue:#2B3FA3;--blue-soft:#E4E8F7;--ok:#1F7A4D;--warn:#B4470C;--warn-soft:#FBEBDD;--serif:"Newsreader",Georgia,serif;--sans:"Public Sans",system-ui,sans-serif}
+:root{--paper:#F4F6F9;--card:#fff;--ink:#17202E;--mute:#5B6678;--line:#D5DBE5;--blue:#2B3FA3;--blue-soft:#E4E8F7;--ok:#1F7A4D;--ok-soft:#E5F3EB;--warn:#B4470C;--warn-soft:#FBEBDD;--serif:"Newsreader",Georgia,serif;--sans:"Public Sans",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{color-scheme:light}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
@@ -26,19 +26,36 @@ legend{font:600 20px/1.25 var(--serif);padding:0;margin-bottom:4px}
 .opt small{display:block;color:var(--mute);font-size:13px}
 .opt input:checked+span{border-color:var(--blue);background:var(--blue-soft);box-shadow:inset 3px 0 0 var(--blue)}
 .opt input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.ods-box{margin-top:14px}
+.ods-lbl{display:block;font-size:14px;margin-bottom:6px;font-weight:500}
+.ods-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
+.ods-item{position:relative;display:block;margin:0}
+.ods-item input{position:absolute;opacity:0}
+.ods-item span{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--card);border:1px solid var(--line);border-radius:6px;cursor:pointer;font-size:13px;line-height:1.3}
+.ods-item b{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 5px;border-radius:4px;background:var(--paper);color:var(--ink);font-size:12px;font-weight:600}
+.ods-item input:checked+span{border-color:var(--ok);background:var(--ok-soft)}
+.ods-item input:checked+span b{background:var(--ok);color:#fff}
+.ods-item input:focus-visible+span{outline:2px solid var(--ok);outline-offset:2px}
 aside{position:static;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px}
 #empty{color:var(--mute)}
 #empty strong{display:block;font:600 20px var(--serif);color:var(--ink);margin-bottom:4px}
 h2{font:600 26px/1.2 var(--serif);margin:0 0 6px}
 h3{font:600 17px var(--sans);margin:24px 0 6px}
 .tag{display:inline-block;font-size:13px;color:var(--blue);background:var(--blue-soft);border-radius:4px;padding:2px 8px;margin:0 6px 6px 0}
+.tag.ods{color:var(--ok);background:var(--ok-soft)}
 .meter{display:flex;gap:4px;margin:12px 0 6px}
 .meter i{flex:1;height:10px;background:var(--line);border-radius:2px;position:relative}
 .meter i.on{background:var(--blue)}
 .meter i.need::after{content:"";position:absolute;left:50%;top:-6px;width:2px;height:22px;background:var(--ink)}
 .cap{font-size:13px;color:var(--mute);margin:0}
 .warn{background:var(--warn-soft);border-left:3px solid var(--warn);padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0;font-size:14px}
-.okbox{border-left:3px solid var(--ok);background:#E5F3EB;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0;font-size:14px}
+.okbox{border-left:3px solid var(--ok);background:var(--ok-soft);padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0;font-size:14px}
+.sf-box{border:1px solid var(--ok);background:var(--ok-soft);border-radius:8px;padding:16px 18px;margin:18px 0;font-size:14px}
+.sf-box h3{margin:0 0 6px;font:600 19px var(--serif);color:var(--ok)}
+.sf-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin:8px 0}
+.sf-card strong{display:block;color:var(--ink);font-size:15px}
+.sf-card em{display:inline-block;font-style:normal;font-size:12px;color:var(--ok);background:var(--ok-soft);border-radius:4px;padding:1px 7px;margin:3px 0 5px}
+.sf-card p{margin:4px 0 0;color:var(--ink);font-size:13.5px}
 ul,ol{margin:6px 0;padding-left:20px}
 li{margin:4px 0}
 .tbl-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:8px;background:var(--card)}
@@ -46,7 +63,7 @@ table{border-collapse:collapse;width:100%;font-size:14px;min-width:480px}
 th,td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--line)}
 th{font-weight:600;background:var(--paper);color:var(--ink)}
 tr:last-child td{border-bottom:0}
-.fl{display:block;font-size:14px;margin:8px 0}.fl input,.fl textarea,#code{display:block;width:100%;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);margin-top:3px}#code{width:auto;flex:1;min-width:160px;margin:0}
+.fl{display:block;font-size:14px;margin:8px 0}.fl input,.fl textarea,.fl select,#code{display:block;width:100%;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);margin-top:3px}#code{width:auto;flex:1;min-width:160px;margin:0}
 .opt{display:flex;gap:8px;align-items:stretch}.opt label{flex:1;position:relative;display:block}.opt select{display:none;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}.opt:has(input:checked) select{display:block}
 details.mt{border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:8px 0;font-size:14px}details.mt summary{cursor:pointer}details.mt em{font-style:normal;font-size:12px;color:var(--blue);background:var(--blue-soft);border-radius:4px;padding:1px 6px}
 .aiout{border-top:2px solid var(--blue);margin-top:16px;padding-top:8px;font-size:15px;line-height:1.6}
@@ -74,15 +91,42 @@ footer{max-width:860px;margin:0 auto;padding:0 24px 40px;font-size:13px;color:va
 <body>
 <header>
 <h1>Como avaliar este treinamento?</h1>
-<p>Responda oito perguntas. A ferramenta indica o delineamento mais adequado, quando coletar, o que medir, como analisar e em quais autores o método se apoia.</p>
+<p>Responda oito perguntas. A ferramenta indica o delineamento mais adequado, quando coletar, o que medir, como analisar, o alinhamento aos ODS e oportunidades em Finanças Sustentáveis.</p>
 </header>
 <main>
 <form id="q" aria-label="Perguntas sobre o treinamento"></form>
 <aside id="out" aria-live="polite"></aside>
 </main>
-<footer>Ferramenta de apoio à decisão baseada em literatura de avaliação de treinamento. Confira cada referência na fonte original antes de citá-la em trabalhos acadêmicos. As orientações sobre ética em pesquisa são gerais e não substituem a consulta ao CEP/UFU (propp.ufu.br/cep).</footer>
+<footer>Ferramenta de apoio à decisão baseada em literatura de avaliação de treinamento e taxonomias de Finanças Sustentáveis. Confira cada referência na fonte original antes de citá-la em trabalhos acadêmicos. As orientações sobre ética em pesquisa são gerais e não substituem a consulta ao CEP/UFU (propp.ufu.br/cep).</footer>
 
 <script>
+const CAT=[
+["Corporativo & Negócios",["Treinamentos","Programas de onboarding","Capacitações de equipes","Desenvolvimento de lideranças","Treinamentos de vendas, negociação e atendimento","Treinamentos de compliance e normas","Treinamentos de segurança do trabalho e prevenção de riscos","Capacitação em ferramentas, softwares e sistemas","Programas de trainee e formação de jovens talentos","Formação de multiplicadores e instrutores"]],
+["Eventos & Curta Duração",["Minicursos de eventos corporativos","Workshops","Oficinas práticas","Palestras técnicas","Webinars e aulas magnas","Simulações e jogos de negócios","Hackathons e maratonas de resolução de problemas"]],
+["Imersivo & Intensivo",["Bootcamps","Imersões","Mentorias em grupo","Clinics esportivas e aulas práticas de modalidades"]],
+["Digital & Produtos Educacionais",["Infoprodutos","Cursos livres online (MOOCs e EAD)"]],
+["Acadêmico & Educação Continuada",["Cursos de extensão","Cursos de pós-graduação","Cursos de atualização profissional","Intervenções educacionais em pesquisa acadêmica"]],
+["Ecossistema & Impacto Social",["Programas de formação com parceiros","Capacitação de fornecedores","Formação de lideranças comunitárias"]]
+];
+const ODS=[
+[1,"Erradicação da pobreza","social"],
+[2,"Fome zero e agricultura sustentável","socioambiental"],
+[3,"Saúde e bem-estar","social"],
+[4,"Educação de qualidade","social"],
+[5,"Igualdade de gênero","social"],
+[6,"Água potável e saneamento","ambiental"],
+[7,"Energia limpa e acessível","ambiental"],
+[8,"Trabalho decente e crescimento econômico","social"],
+[9,"Indústria, inovação e infraestrutura","transicao"],
+[10,"Redução das desigualdades","social"],
+[11,"Cidades e comunidades sustentáveis","socioambiental"],
+[12,"Consumo e produção responsáveis","transicao"],
+[13,"Ação contra a mudança global do clima","climatico"],
+[14,"Vida na água","ambiental"],
+[15,"Vida terrestre","ambiental"],
+[16,"Paz, justiça e instituições eficazes","governanca"],
+[17,"Parcerias e meios de implementação","governanca"]
+];
 const Q=[
 {id:"purpose",m:1,t:"Para que a avaliação será usada? (marque um ou mais)",h:"Defina a prioridade de cada escolha. O propósito orienta o modelo, o delineamento e o tipo de evidência.",o:[["formativa","Melhorar o treinamento","Avaliação formativa: ajustes durante e entre edições"],["somativa","Decidir se continua, escala ou encerra","Avaliação somativa: mérito e resultado"],["contas","Prestar contas","A financiadores, gestores ou parceiros"],["conhecimento","Gerar conhecimento","Publicação, dissertação, tese ou relato acadêmico"]]},
 {id:"level",m:1,t:"Quais resultados você precisa demonstrar? (marque um ou mais)",h:"Quanto mais alto o nível prioritário, mais forte precisa ser o delineamento. Níveis de prioridade baixa não elevam essa exigência.",o:[["reacao","Reação","Satisfação e utilidade percebida"],["aprendizagem","Aprendizagem","Conhecimento, habilidade ou atitude"],["comportamento","Comportamento","Aplicação no trabalho (transferência)"],["resultados","Resultados","Efeito nos indicadores da organização ou comunidade"],["roi","Retorno financeiro","Custo-benefício ou ROI"]]},
@@ -185,12 +229,82 @@ function plan(a){
  refs.push("art");
  return{d,s,need:NEED[a.level],gap,when,threats,analysis,notes,extra,lv,refs:[...new Set(refs)]};
 }
+
+function sustFin(a,p){
+  const list=[];
+  const selOds=ODS.filter(o=>a.ods.includes(o[0]));
+  const dims=new Set(selOds.map(o=>o[2]));
+  const hasOutcomes=a.levels.some(l=>["comportamento","resultados","roi"].includes(l));
+  const hasEco=a.category.startsWith("Ecossistema")||a.ods.some(n=>[1,2,4,5,8,10,11].includes(n));
+  const hasEnv=dims.has("ambiental")||dims.has("climatico")||dims.has("socioambiental");
+  const hasClim=dims.has("climatico")||a.ods.some(n=>[7,9,12,13].includes(n));
+  const hasSoc=dims.has("social")||dims.has("socioambiental");
+
+  if(hasOutcomes){
+    list.push({
+      nome:"Sustainability-Linked Loans / Bonds (SLLs e SLBs — Empréstimos e Títulos Vinculados à Sustentabilidade)",
+      subtipo:"Dívida corporativa vinculada a metas de desempenho (KPIs e SPTs)",
+      porque:`Como o plano prevê mensurar ${a.levels.filter(l=>["comportamento","resultados","roi"].includes(l)).map(l=>LN[l].toLowerCase()).join(", ")}, os indicadores do treinamento podem servir como KPIs auditáveis (SPTs) para reduzir spread financeiro ou custo de capital mediante comprovação de metas.`
+    });
+  }
+  if(hasEnv){
+    list.push({
+      nome:"Green Bonds / Green Loans (Títulos e Créditos Verdes)",
+      subtipo:"Financiamento temático com destinação de recursos (Use of Proceeds)",
+      porque:`O alinhamento aos ODS ambientais (${selOds.filter(o=>["ambiental","climatico","socioambiental"].includes(o[2])).map(o=>"ODS "+o[0]).join(", ")}) permite enquadrar a capacitação como despesa elegível de assistência técnica, eficiência ambiental ou adaptação dentro de projetos verdes.`
+    });
+  }
+  if(hasClim){
+    list.push({
+      nome:"Transition Finance (Financiamento de Transição) e Fundos Climáticos",
+      subtipo:"Descarbonização de cadeias produtivas e requalificação técnica",
+      porque:"A formação de equipes, fornecedores ou gestores voltada à mudança de processos produtivos, eficiência energética ou mitigação climática gera evidência de adicionalidade e governança para linhas de transição."
+    });
+  }
+  if(hasSoc){
+    list.push({
+      nome:"Social Bonds / Social Loans (Títulos e Créditos Sociais)",
+      subtipo:"Financiamento temático para inclusão produtiva, educação, saúde e equidade",
+      porque:`Os ODS sociais marcados (${selOds.filter(o=>["social","socioambiental"].includes(o[2])).map(o=>"ODS "+o[0]).join(", ")}) respaldam a captação ou prestação de contas em programas de geração de renda, empregabilidade, liderança comunitária ou acesso a direitos.`
+    });
+  }
+  if(hasEco || a.purposes.includes("contas")){
+    list.push({
+      nome:"Blended Finance (Finanças Mistas) e Impact Investing (Investimento de Impacto)",
+      subtipo:"Capital catalítico, filantropia estratégica e fundos orientados a impacto mensurável",
+      porque:p.s>=3
+        ?`O delineamento recomendado (${p.d}) oferece evidência longitudinal/comparativa robusta para atrair capital filantrópico ou investidores de impacto que exigem prova de mudança antes de escalar o programa.`
+        :"Para acessar investidores de impacto ou editais de Blended Finance, combine a mensuração de transferência/resultados com metas claras de custo-efetividade por beneficiário."
+    });
+  }
+  if(a.level==="roi" || (a.levels.includes("resultados") && p.s>=4)){
+    list.push({
+      nome:"Social Impact Bonds (SIBs / Contratos de Impacto Social — Pagamento por Resultados)",
+      subtipo:"Financiamento baseado em desempenho verificado (Pay-for-Success)",
+      porque:"Com grupo de comparação e indicadores de resultado ou ROI definidos, a iniciativa reúne os requisitos técnicos para contratos em que o financiador público ou privado remunera o atingimento de metas comprovadas."
+    });
+  }
+  if(!list.length){
+    list.push({
+      nome:"Reportes ESG / ASG e Fundos de Investimento Sustentável (Triagem Positiva)",
+      subtipo:"Capital humano, governança e métricas de sustentabilidade corporativa",
+      porque:"Mesmo em iniciativas focadas em reação e aprendizagem sem ODS específico marcado, os indicadores de adesão e ganho de competência alimentam relatórios de sustentabilidade (GRI / IFRS S1-S2) na dimensão Social (capital humano)."
+    });
+  }
+  return list;
+}
+
 const form=document.getElementById("q"),out=document.getElementById("out");
 const pri={};
-form.innerHTML=`<fieldset><legend>Sobre o treinamento</legend><p class="help">Usado para sugerir métricas e itens de instrumento sob medida.</p>
+const catOpts=CAT.map(([grp,items])=>`<optgroup label="${grp}">${items.map(it=>`<option value="${grp} — ${it}">${it}</option>`).join("")}</optgroup>`).join("");
+const odsOpts=ODS.map(([n,nome])=>`<label class="ods-item"><input type="checkbox" name="ods" value="${n}"><span><b>ODS ${n}</b>${nome}</span></label>`).join("");
+form.innerHTML=`<fieldset><legend>Sobre a iniciativa</legend><p class="help">Identifique o formato, o contexto e os Objetivos de Desenvolvimento Sustentável (ODS) ligados à sua ação.</p>
+<label class="fl">Categoria e formato<select id="category"><option value="">Selecione o tipo de curso ou ação…</option>${catOpts}</select></label>
 <label class="fl">Tema<input id="theme" type="text" maxlength="300" placeholder="Ex.: Gestão de projetos para parceiros comunitários"></label>
 <label class="fl">Público<input id="audience" type="text" maxlength="300" placeholder="Ex.: gestores de ONGs parceiras"></label>
-<label class="fl">Objetivos de aprendizagem<textarea id="goals" rows="3" maxlength="1200" placeholder="O que o participante deve saber ou fazer ao final?"></textarea></label></fieldset>`+Q.map(q=>`<fieldset><legend>${q.t}</legend><p class="help">${q.h}</p>${q.o.map(o=>`<div class="opt"><label><input type="${q.m?"checkbox":"radio"}" name="${q.id}" value="${o[0]}"><span>${o[1]}${o[2]?`<small>${o[2]}</small>`:""}</span></label>${q.m?`<select data-pri="${q.id}:${o[0]}" aria-label="Prioridade"><option value="alta">Prioridade alta</option><option value="media">Média</option><option value="baixa">Baixa</option></select>`:""}</div>`).join("")}</fieldset>`).join("");
+<label class="fl">Objetivos de aprendizagem<textarea id="goals" rows="3" maxlength="1200" placeholder="O que o participante deve saber ou fazer ao final?"></textarea></label>
+<div class="ods-box"><span class="ods-lbl">ODS envolvidos no treinamento (opcional — marque um ou mais)</span><p class="help">Ajuda a alinhar os indicadores de impacto e sugerir oportunidades em Finanças Sustentáveis ao final.</p><div class="ods-grid">${odsOpts}</div></div>
+</fieldset>`+Q.map(q=>`<fieldset><legend>${q.t}</legend><p class="help">${q.h}</p>${q.o.map(o=>`<div class="opt"><label><input type="${q.m?"checkbox":"radio"}" name="${q.id}" value="${o[0]}"><span>${o[1]}${o[2]?`<small>${o[2]}</small>`:""}</span></label>${q.m?`<select data-pri="${q.id}:${o[0]}" aria-label="Prioridade"><option value="alta">Prioridade alta</option><option value="media">Média</option><option value="baixa">Baixa</option></select>`:""}</div>`).join("")}</fieldset>`).join("");
 function answers(){const a={};Q.forEach(q=>{const c=[...form.querySelectorAll(`input[name=${q.id}]:checked`)].map(x=>x.value);if(c.length)a[q.id]=q.m?c:c[0]});return a}
 const gp=k=>pri[k]||"alta",PL={alta:"alta",media:"média",baixa:"baixa"};
 
@@ -253,7 +367,8 @@ function render(f){
  const a={...raw,purposes:raw.purpose||[],levels:LV.filter(l=>(raw.level||[]).includes(l))};
  const rel=a.levels.filter(l=>gp("level:"+l)!=="baixa");a.level=(rel.length?rel:a.levels).slice(-1)[0];
  a.purpose=a.purposes.includes("conhecimento")?"conhecimento":a.purposes[0];
- const val=id=>(document.getElementById(id)||{}).value||"";a.theme=val("theme");a.audience=val("audience");a.goals=val("goals");
+ const val=id=>(document.getElementById(id)||{}).value||"";a.category=val("category");a.theme=val("theme");a.audience=val("audience");a.goals=val("goals");
+ a.ods=[...form.querySelectorAll('input[name="ods"]:checked')].map(x=>Number(x.value));
  const p=plan(a);
  if(JSON.stringify([raw,pri])!==selKey){selKey=JSON.stringify([raw,pri]);sel=new Set(rec(a))}
  const refs=[...new Set([...p.refs,...M.filter(m=>sel.has(m[0])).flatMap(m=>m[5])])];
@@ -273,9 +388,14 @@ function render(f){
  <p>Em qualquer caso, informe os participantes sobre quais dados serão coletados e para quê, e siga a LGPD (Lei 13.709/2018). Orientações e calendário: <a href="https://www.propp.ufu.br/cep" target="_blank" rel="noopener">propp.ufu.br/cep</a>.</p></div>`;
  const meter=ST.map((n,i)=>`<i class="${i<p.s?"on":""} ${i+1===p.need?"need":""}" title="${n}"></i>`).join("");
  const li=x=>x.map(i=>`<li>${i}</li>`).join("");
+ const catTag=a.category?`<span class="tag">${esc(a.category)}</span>`:"";
+ const odsList=ODS.filter(o=>a.ods.includes(o[0]));
+ const odsTags=odsList.map(o=>`<span class="tag ods">ODS ${o[0]}: ${esc(o[1])}</span>`).join("");
+ const sfOpps=sustFin(a,p);
+ const sfSec=`<div class="sf-box"><h3>Oportunidades em Finanças Sustentáveis</h3><p class="cap">${odsList.length?`Com base nos ODS marcados (${odsList.map(o=>"ODS "+o[0]).join(", ")}) e no impacto esperado (${a.levels.map(l=>LN[l]).join(", ")}), estas modalidades financeiras e de reporte se conectam aos indicadores desta avaliação:`:`Nenhum ODS foi marcado acima; abaixo estão as modalidades de Finanças Sustentáveis e reporte ESG compatíveis com o nível de impacto escolhido (${a.levels.map(l=>LN[l]).join(", ")}). Marque os ODS no topo para refinar:`}</p>${sfOpps.map(x=>`<div class="sf-card"><strong>${esc(x.nome)}</strong><em>${esc(x.subtipo)}</em><p>${esc(x.porque)}</p></div>`).join("")}</div>`;
  out.innerHTML=`
  <h2>${p.d}</h2>
- <span class="tag">Resultados: ${a.levels.map(l=>LN[l]).join(", ")}</span><span class="tag">${a.purposes.map(x=>PN[x]).join(" + ")}</span>
+ ${catTag}<span class="tag">Resultados: ${a.levels.map(l=>LN[l]).join(", ")}</span><span class="tag">${a.purposes.map(x=>PN[x]).join(" + ")}</span>${odsTags}
  ${eth}
  ${mods}
  <h3>Força do delineamento</h3>
@@ -291,6 +411,7 @@ function render(f){
  ${p.extra.map(e=>`<h3>${e[0]}</h3><p>${e[1]}</p>`).join("")}
  <h3>Ameaças à validade a registrar</h3><ul>${li(p.threats)}</ul>
  <h3>Referências</h3><ol class="refs">${refs.map(r=>`<li>${R[r]}</li>`).join("")}</ol>
+ ${sfSec}
  <div class="btns"><button type="button" id="cp">Copiar plano</button><button type="button" class="ghost" id="pr">Imprimir ou salvar em PDF</button></div>`;
  out.querySelectorAll("[data-m]").forEach(c=>c.onchange=()=>{c.checked?sel.add(c.dataset.m):sel.delete(c.dataset.m);render(c.dataset.m)});
  if(f){const e=out.querySelector(`[data-m="${f}"]`);if(e)e.focus()}
@@ -298,7 +419,8 @@ function render(f){
  if(g)g.onclick=async()=>{if(!a.theme.trim()){ai.err="Informe o tema do treinamento no início do formulário.";render();return}
   ai.code=document.getElementById("code").value;ai.busy=1;ai.err="";render();
   try{
-   const r=await fetch("/api/instrumento",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({tema:a.theme,publico:a.audience,objetivos:a.goals,codigo:ai.code,
+   const r=await fetch("/api/instrumento",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({categoria:a.category,tema:a.theme,publico:a.audience,objetivos:a.goals,
+    ods:odsList.map(o=>`ODS ${o[0]} (${o[1]})`),financasSustentaveis:sfOpps.map(x=>`${x.nome} [${x.subtipo}]`),codigo:ai.code,
     propositos:a.purposes.map(x=>PN[x]+" (prioridade "+PL[gp("purpose:"+x)]+")"),niveis:a.levels.map(l=>LN[l]+" (prioridade "+PL[gp("level:"+l)]+")"),
     delineamento:p.d,momentos:p.when,modelos:M.filter(m=>sel.has(m[0])).map(m=>m[1]),n:a.n,comparacao:a.compare,processo:a.process})});
    const rawText=await r.text();
@@ -311,7 +433,7 @@ function render(f){
  const ca=document.getElementById("cpai");if(ca)ca.onclick=e=>navigator.clipboard.writeText(ai.txt).then(()=>{e.target.textContent="Instrumento copiado"});
  document.getElementById("pr").onclick=()=>window.print();
  document.getElementById("cp").onclick=e=>{
-  const t=[p.d,"",must?"Ética: submeter ao CEP/UFU (Plataforma Brasil) e coletar só após o parecer de aprovação.":"Ética: confirmar com o CEP/UFU se a avaliação interna precisa de apreciação ética.","","Modelos: "+(M.filter(m=>sel.has(m[0])).map(m=>m[1]).join(", ")||"não definido"),"","Momentos de coleta:",...p.when.map(x=>"- "+x),"","Análise:",...p.analysis.map(x=>"- "+x),"","Ameaças à validade:",...p.threats.map(x=>"- "+x),"","Referências:",...refs.map(r=>R[r])].join("\n");
+  const t=[p.d,...(a.category?["Formato: "+a.category]:[]),...(odsList.length?["ODS envolvidos: "+odsList.map(o=>`ODS ${o[0]} (${o[1]})`).join("; ")]:[]),"",must?"Ética: submeter ao CEP/UFU (Plataforma Brasil) e coletar só após o parecer de aprovação.":"Ética: confirmar com o CEP/UFU se a avaliação interna precisa de apreciação ética.","","Modelos: "+(M.filter(m=>sel.has(m[0])).map(m=>m[1]).join(", ")||"não definido"),"","Momentos de coleta:",...p.when.map(x=>"- "+x),"","Análise:",...p.analysis.map(x=>"- "+x),"","Ameaças à validade:",...p.threats.map(x=>"- "+x),"","Oportunidades em Finanças Sustentáveis:",...sfOpps.map(x=>`- ${x.nome} (${x.subtipo}): ${x.porque}`),"","Referências:",...refs.map(r=>R[r])].join("\n");
   navigator.clipboard.writeText(t).then(()=>{e.target.textContent="Plano copiado"},()=>{e.target.textContent="Não foi possível copiar"});
  };
 }
