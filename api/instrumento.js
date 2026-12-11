@@ -66,6 +66,7 @@ module.exports = async (req, res) => {
         model: process.env.OPENROUTER_MODEL || "openai/gpt-oss-20b",
         max_tokens: 4000,
         temperature: 0.7,
+        reasoning: { effort: "low" },  
         messages: [
           { role: "system", content: SYSTEM },
           { role: "user",   content: prompt },
