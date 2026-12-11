@@ -297,22 +297,41 @@ function render(f){
  const g=document.getElementById("gen");
  if(g)g.onclick=async()=>{if(!a.theme.trim()){ai.err="Informe o tema do treinamento no início do formulário.";render();return}
   ai.code=document.getElementById("code").value;ai.busy=1;ai.err="";render();
-  try{
-   const r=await fetch("/api/instrumento",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({tema:a.theme,publico:a.audience,objetivos:a.goals,codigo:ai.code,
-    propositos:a.purposes.map(x=>PN[x]+" (prioridade "+PL[gp("purpose:"+x)]+")"),niveis:a.levels.map(l=>LN[l]+" (prioridade "+PL[gp("level:"+l)]+")"),
-    delineamento:p.d,momentos:p.when,modelos:M.filter(m=>sel.has(m[0])).map(m=>m[1]),n:a.n,comparacao:a.compare,processo:a.process})});
-   const d=await r.json();
-   if(!r.ok)throw new Error(d.erro||"Falha ao gerar.");
-   ai.txt=cleanPlainText(d.texto||"");
-  }catch(e){ai.err=e.message}
-  ai.busy=0;render()};
- const ca=document.getElementById("cpai");if(ca)ca.onclick=e=>navigator.clipboard.writeText(ai.txt).then(()=>{e.target.textContent="Instrumento copiado"});
- document.getElementById("pr").onclick=()=>window.print();
- document.getElementById("cp").onclick=e=>{
-  const t=[p.d,"",must?"Ética: submeter ao CEP/UFU (Plataforma Brasil) e coletar só após o parecer de aprovação.":"Ética: confirmar com o CEP/UFU se a avaliação interna precisa de apreciação ética.","","Modelos: "+(M.filter(m=>sel.has(m[0])).map(m=>m[1]).join(", ")||"não definido"),"","Momentos de coleta:",...p.when.map(x=>"- "+x),"","Análise:",...p.analysis.map(x=>"- "+x),"","Ameaças à validade:",...p.threats.map(x=>"- "+x),"","Referências:",...refs.map(r=>R[r])].join("\n");
-  navigator.clipboard.writeText(t).then(()=>{e.target.textContent="Plano copiado"},()=>{e.target.textContent="Não foi possível copiar"});
- };
-}
+  try {
+   const r = await fetch("/api/instrumento", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+     tema: a.theme,
+     publico: a.audience,
+     objetivos: a.goals,
+     codigo: ai.code,
+     propositos: a.purposes.map(x => PN[x] + " (prioridade " + PL[gp("purpose:" + x)] + ")"),
+     niveis: a.levels.map(l => LN[l] + " (prioridade " + PL[gp("level:" + l)] + ")"),
+     delineamento: p.d,
+     momentos: p.when,
+     modelos: M.filter(m => sel.has(m[0])).map(m => m[1]),
+     n: a.n,
+     comparacao: a.compare,
+     processo: a.process
+    })
+   });
+
+   const rawText = await r.text();
+   let d = null;
+   try {
+    d = JSON.parse(rawText);
+   } catch (_) {
+    throw new Error(rawText.trim() || `Falha do servidor (HTTP ${r.status}).`);
+   }
+
+   if (!r.ok) {
+    throw new Error((d && d.erro) || `Falha ao gerar (HTTP ${r.status}).`);
+   }
+   ai.txt = cleanPlainText((d && d.texto) || "");
+  } catch (e) {
+   ai.err = e.message;
+  }
 form.addEventListener("change",e=>{if(e.target.dataset.pri)pri[e.target.dataset.pri]=e.target.value;render()});form.addEventListener("input",e=>{if(e.target.matches("#theme,#audience,#goals"))render()});
 render();
 </script>
