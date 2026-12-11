@@ -1,8 +1,8 @@
-// Função serverless do Vercel: gera o instrumento de avaliação com a API da Anthropic.
+// Função serverless do Vercel: gera o instrumento de avaliação com a OpenRouter.
 // Variáveis de ambiente (Vercel > Settings > Environment Variables):
-//   ANTHROPIC_API_KEY  (obrigatória)
-//   ACCESS_CODE        (recomendada: exige um código no formulário, evitando uso indevido da sua chave)
-//   ANTHROPIC_MODEL    (opcional; padrão: claude-sonnet-5-5)
+//   OPENROUTER_API_KEY  (obrigatória)
+//   ACCESS_CODE         (recomendada)
+//   OPENROUTER_MODEL    (opcional; padrão: openai/gpt-oss-20b)
 
 const cut = (x, n) => String(x == null ? "" : x).slice(0, n);
 
@@ -28,10 +28,13 @@ Inclua em cada bloco apenas o que for coerente com os níveis e momentos selecio
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ erro: "Método não permitido" });
-  const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) return res.status(500).json({ erro: "ANTHROPIC_API_KEY não configurada no Vercel." });
+
+  const key = process.env.OPENROUTER_API_KEY;
+  if (!key) return res.status(500).json({ erro: "OPENROUTER_API_KEY não configurada no Vercel." });
+
   let b = req.body || {};
   if (typeof b === "string") { try { b = JSON.parse(b); } catch (e) { b = {}; } }
+
   if (process.env.ACCESS_CODE && b.codigo !== process.env.ACCESS_CODE)
     return res.status(401).json({ erro: "Código de acesso inválido." });
   if (!cut(b.tema, 300).trim()) return res.status(400).json({ erro: "Informe o tema do treinamento." });
@@ -50,19 +53,36 @@ module.exports = async (req, res) => {
   ].join("\n");
 
   try {
-    const r = await fetch("https://api.anthropic.com/v1/messages", {
+    // ===== TROCA PRINCIPAL: OpenRouter /chat/completions =====
+    const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
-      headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
+      headers: {
+        "content-type": "application/json",
+        "Authorization": `Bearer ${key}`,          // <- Bearer, não x-api-key
+        "HTTP-Referer": "https://seuapp.vercel.app", // opcional, recomendado pela OpenRouter
+        "X-Title": "Gerador de Instrumento de Avaliação", // opcional
+      },
       body: JSON.stringify({
-        model: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5",
+        model: process.env.OPENROUTER_MODEL || "openai/gpt-oss-20b",
         max_tokens: 4000,
-        system: SYSTEM,
-        messages: [{ role: "user", content: prompt }],
+        temperature: 0.7,
+        messages: [
+          { role: "system", content: SYSTEM },
+          { role: "user",   content: prompt },
+        ],
       }),
     });
+
     const d = await r.json();
-    if (!r.ok) return res.status(502).json({ erro: (d.error && d.error.message) || "Falha na API da Anthropic." });
-    const texto = (d.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n");
+    if (!r.ok) {
+      // A OpenRouter devolve { error: { message, code } }
+      return res.status(502).json({
+        erro: (d.error && d.error.message) || "Falha na API da OpenRouter.",
+      });
+    }
+
+    // Formato OpenAI: choices[0].message.content
+    const texto = d.choices?.[0]?.message?.content || "";
     return res.status(200).json({ texto });
   } catch (e) {
     return res.status(500).json({ erro: "Erro ao chamar a API: " + e.message });
