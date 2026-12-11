@@ -1,0 +1,3 @@
+{
+  "functions": { "api/instrumento.js": { "maxDuration": 60 } }
+}

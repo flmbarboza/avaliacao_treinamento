@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como avaliar este treinamento? Ferramenta de decisão</title>
+<meta name="description" content="Responda oito perguntas e receba o delineamento de avaliação de treinamento mais adequado, com momentos de coleta, instrumentos, análise e referências acadêmicas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F6F9;--card:#fff;--ink:#17202E;--mute:#5B6678;--line:#D5DBE5;--blue:#2B3FA3;--blue-soft:#E4E8F7;--ok:#1F7A4D;--warn:#B4470C;--warn-soft:#FBEBDD;--serif:"Newsreader",Georgia,serif;--sans:"Public Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+header{max-width:1120px;margin:0 auto;padding:48px 24px 8px}
+h1{font:600 clamp(30px,5vw,48px)/1.1 var(--serif);margin:0 0 12px;max-width:18ch;letter-spacing:-.01em}
+header p{margin:0;color:var(--mute);max-width:60ch}
+main{max-width:1120px;margin:0 auto;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+fieldset{border:0;margin:0 0 28px;padding:0}
+legend{font:600 20px/1.25 var(--serif);padding:0;margin-bottom:4px}
+.help{margin:0 0 10px;color:var(--mute);font-size:14px;max-width:56ch}
+.opt{margin:6px 0}
+.opt input{position:absolute;opacity:0}
+.opt span{display:block;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.opt small{display:block;color:var(--mute);font-size:13px}
+.opt input:checked+span{border-color:var(--blue);background:var(--blue-soft);box-shadow:inset 3px 0 0 var(--blue)}
+.opt input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+aside{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+@media(max-width:860px){aside{position:static}}
+#empty{color:var(--mute)}
+#empty strong{display:block;font:600 20px var(--serif);color:var(--ink);margin-bottom:4px}
+h2{font:600 26px/1.2 var(--serif);margin:0 0 6px}
+h3{font:600 16px var(--sans);margin:22px 0 6px}
+.tag{display:inline-block;font-size:13px;color:var(--blue);background:var(--blue-soft);border-radius:4px;padding:2px 8px;margin:0 6px 6px 0}
+.meter{display:flex;gap:4px;margin:12px 0 6px}
+.meter i{flex:1;height:10px;background:var(--line);border-radius:2px;position:relative}
+.meter i.on{background:var(--blue)}
+.meter i.need::after{content:"";position:absolute;left:50%;top:-6px;width:2px;height:22px;background:var(--ink)}
+.cap{font-size:13px;color:var(--mute);margin:0}
+.warn{background:var(--warn-soft);border-left:3px solid var(--warn);padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0;font-size:14px}
+.okbox{border-left:3px solid var(--ok);background:#E5F3EB;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0;font-size:14px}
+ul,ol{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;white-space:nowrap}
+.fl{display:block;font-size:14px;margin:8px 0}.fl input,.fl textarea,#code{display:block;width:100%;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);margin-top:3px}#code{width:auto;flex:1;min-width:160px;margin:0}
+.opt{display:flex;gap:8px;align-items:stretch}.opt label{flex:1;position:relative;display:block}.opt select{display:none;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}.opt:has(input:checked) select{display:block}
+details.mt{border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:8px 0;font-size:14px}details.mt summary{cursor:pointer}details.mt em{font-style:normal;font-size:12px;color:var(--blue);background:var(--blue-soft);border-radius:4px;padding:1px 6px}
+.aiout{border-top:2px solid var(--blue);margin-top:12px;font-size:14px}.aiout h4{font:600 17px var(--serif);margin:16px 0 4px}
+.eth{border:1px solid var(--blue);border-radius:8px;padding:14px 16px;margin:16px 0;background:var(--blue-soft);font-size:14px}
+.eth.soft{border-color:var(--line);background:var(--paper)}
+.eth strong.t{display:block;font:600 18px var(--serif);margin-bottom:4px}
+.eth p{margin:6px 0}
+.mod{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+.mod input{margin-top:5px}
+.mod em{font-style:normal;font-size:12px;color:var(--blue);background:var(--blue-soft);border-radius:4px;padding:1px 6px;margin-left:4px}
+.mod small{display:block;color:var(--mute);font-size:13px}
+.refs{font-size:13px;color:var(--mute)}
+.refs li{margin:5px 0}
+.btns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+button{font:500 15px var(--sans);padding:9px 16px;border-radius:6px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--blue)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+footer{max-width:1120px;margin:0 auto;padding:0 24px 40px;font-size:13px;color:var(--mute)}
+@media print{header p,form,.btns,footer{display:none}main{display:block}aside{border:0;padding:0;position:static}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+<h1>Como avaliar este treinamento?</h1>
+<p>Responda oito perguntas. A ferramenta indica o delineamento mais adequado, quando coletar, o que medir, como analisar e em quais autores o método se apoia.</p>
+</header>
+<main>
+<form id="q" aria-label="Perguntas sobre o treinamento"></form>
+<aside id="out" aria-live="polite"></aside>
+</main>
+<footer>Ferramenta de apoio à decisão baseada em literatura de avaliação de treinamento. Confira cada referência na fonte original antes de citá-la em trabalhos acadêmicos. As orientações sobre ética em pesquisa são gerais e não substituem a consulta ao CEP/UFU (propp.ufu.br/cep).</footer>
+
+<script>
+const Q=[
+{id:"purpose",m:1,t:"Para que a avaliação será usada? (marque um ou mais)",h:"Defina a prioridade de cada escolha. O propósito orienta o modelo, o delineamento e o tipo de evidência.",o:[["formativa","Melhorar o treinamento","Avaliação formativa: ajustes durante e entre edições"],["somativa","Decidir se continua, escala ou encerra","Avaliação somativa: mérito e resultado"],["contas","Prestar contas","A financiadores, gestores ou parceiros"],["conhecimento","Gerar conhecimento","Publicação, dissertação, tese ou relato acadêmico"]]},
+{id:"level",m:1,t:"Quais resultados você precisa demonstrar? (marque um ou mais)",h:"Quanto mais alto o nível prioritário, mais forte precisa ser o delineamento. Níveis de prioridade baixa não elevam essa exigência.",o:[["reacao","Reação","Satisfação e utilidade percebida"],["aprendizagem","Aprendizagem","Conhecimento, habilidade ou atitude"],["comportamento","Comportamento","Aplicação no trabalho (transferência)"],["resultados","Resultados","Efeito nos indicadores da organização ou comunidade"],["roi","Retorno financeiro","Custo-benefício ou ROI"]]},
+{id:"compare",t:"É possível ter um grupo de comparação?",h:"Pessoas que não fizeram o treinamento (ou ainda não fizeram) e podem ser medidas nos mesmos momentos.",o:[["none","Não","Só tenho quem participou"],["quasi","Sim, sem sorteio","Grupo parecido, mas não sorteado"],["random","Sim, com sorteio","Posso alocar aleatoriamente ou usar lista de espera"]]},
+{id:"n",t:"Quantos participantes você espera avaliar?",h:"Considere quem deve responder em todos os momentos de coleta.",o:[["small","Menos de 15",""],["mid","De 15 a 50",""],["large","Mais de 50",""]]},
+{id:"follow",t:"Dá para acompanhar os participantes depois do treinamento?",h:"Por exemplo, nova coleta após 30 a 90 dias.",o:[["yes","Sim",""],["no","Não","Só consigo medir no fim do treinamento"]]},
+{id:"why",t:"Você precisa entender por que funcionou ou não?",h:"Isso pede evidência qualitativa além dos números.",o:[["yes","Sim",""],["no","Não, basta saber se funcionou",""]]},
+{id:"research",t:"Os dados serão usados em pesquisa?",h:"Artigo, dissertação, tese, apresentação em congresso ou qualquer relato acadêmico.",o:[["yes","Sim","Pretendo publicar ou apresentar os resultados"],["unsure","Ainda não sei","Pode ser que eu queira usar depois"],["no","Não","Uso apenas interno, para gerir o treinamento"]]},
+{id:"process",t:"Você também quer avaliar a execução?",h:"Se o treinamento foi entregue como planejado (conteúdo, carga horária, adesão).",o:[["yes","Sim",""],["no","Não, só os resultados",""]]}
+];
+const R={
+kk:"Kirkpatrick, D. L.; Kirkpatrick, J. D. (2016). Kirkpatrick’s Four Levels of Training Evaluation. ATD Press.",
+kfs:"Kraiger, K.; Ford, J. K.; Salas, E. (1993). Application of cognitive, skill-based, and affective theories of learning outcomes to new methods of training evaluation. Journal of Applied Psychology, 78(2), 311–328.",
+all:"Alliger, G. M. et al. (1997). A meta-analysis of the relations among training criteria. Personnel Psychology, 50(2), 341–358.",
+bf:"Baldwin, T. T.; Ford, J. K. (1988). Transfer of training: a review and directions for future research. Personnel Psychology, 41(1), 63–105.",
+blu:"Blume, B. D. et al. (2010). Transfer of training: a meta-analytic review. Journal of Management, 36(4), 1065–1105.",
+scc:"Shadish, W. R.; Cook, T. D.; Campbell, D. T. (2002). Experimental and Quasi-Experimental Designs for Generalized Causal Inference. Houghton Mifflin.",
+bri:"Brinkerhoff, R. O. (2003). The Success Case Method. Berrett-Koehler.",
+phi:"Phillips, J. J. (1997). Handbook of Training Evaluation and Measurement Methods (3rd ed.). Gulf Publishing.",
+lev:"Levin, H. M.; McEwan, P. J. (2001). Cost-Effectiveness Analysis (2nd ed.). Sage.",
+how:"Howard, G. S. (1980). Response-shift bias: a problem in evaluating interventions with pre/post self-reports. Evaluation Review, 4(1), 93–106.",
+mor:"Morris, S. B.; DeShon, R. P. (2002). Combining effect size estimates in meta-analysis with repeated measures and independent-groups designs. Psychological Methods, 7(1), 105–125.",
+coh:"Cohen, J. (1988). Statistical Power Analysis for the Behavioral Sciences (2nd ed.). Erlbaum.",
+abb:"Abbad, G. (1999). Um modelo integrado de avaliação do impacto do treinamento no trabalho (IMPACT). Tese de doutorado, Universidade de Brasília.",
+bam:"Borges-Andrade, J. E.; Abbad, G. S.; Mourão, L. (orgs.) (2006). Treinamento, desenvolvimento e educação em organizações e trabalho. Artmed.",
+hol:"Holton, E. F. III (1996). The flawed four-level evaluation model. Human Resource Development Quarterly, 7(1), 5–21.",
+kau:"Kaufman, R.; Keller, J. M. (1994). Levels of evaluation: beyond Kirkpatrick. Human Resource Development Quarterly, 5(4), 371–380.",
+stu:"Stufflebeam, D. L.; Shinkfield, A. J. (2007). Evaluation Theory, Models, and Applications. Jossey-Bass.",
+paw:"Pawson, R.; Tilley, N. (1997). Realistic Evaluation. Sage.",
+may:"Mayne, J. (2001). Addressing attribution through contribution analysis. Canadian Journal of Program Evaluation, 16(1), 1–24.",
+pat:"Patton, M. Q. (2011). Developmental Evaluation. Guilford Press.",
+scr:"Scriven, M. (1967). The methodology of evaluation. In Tyler, Gagné & Scriven (Eds.), Perspectives of Curriculum Evaluation. Rand McNally.",
+mhj:"Mark, M. M.; Henry, G. T.; Julnes, G. (2000). Evaluation: An Integrated Framework for Understanding, Guiding, and Improving Policies and Programs. Jossey-Bass.",
+art:"Arthur, W. et al. (2003). Effectiveness of training in organizations: a meta-analysis of design and evaluation features. Journal of Applied Psychology, 88(2), 234–245.",
+bur:"Burke, L. A.; Hutchins, H. M. (2007). Training transfer: an integrative literature review. Human Resource Development Review, 6(3), 263–296."
+};
+const LV=["reacao","aprendizagem","comportamento","resultados","roi"];
+const LN={reacao:"Reação",aprendizagem:"Aprendizagem",comportamento:"Comportamento",resultados:"Resultados",roi:"Retorno"};
+const INS={
+reacao:{n:"Reação e utilidade percebida",def:"Percepção do participante sobre relevância, utilidade e qualidade da experiência. A utilidade percebida prediz transferência melhor que a satisfação (Alliger et al., 1997).",ind:["Utilidade percebida","Relevância para o trabalho","Satisfação com conteúdo e facilitação","Intenção de aplicar"],it:["O conteúdo sobre {tema} é útil para o que preciso fazer.","Pretendo aplicar o que aprendi sobre {tema} nas próximas semanas.","Os exemplos usados são relevantes para a minha realidade.","Recomendaria este treinamento a um colega."],esc:"Likert de 1 (discordo totalmente) a 5 (concordo totalmente) e uma pergunta aberta",src:"Participante",when:"logo após o treinamento",r:["all","kk"]},
+aprendizagem:{n:"Aprendizagem",def:"Ganho de conhecimento, habilidade e atitude, alinhado aos objetivos de aprendizagem (Kraiger et al., 1993).",ind:["Conhecimento (acertos no teste)","Desempenho em tarefa prática ou simulação","Autoeficácia para aplicar","Ganho (pós menos pré) e tamanho de efeito"],it:["Questões objetivas sobre os conceitos centrais de {tema}, em versões equivalentes no pré e no pós.","Tarefa prática: resolva um caso de {tema} aplicando o que foi ensinado (rubrica de 0 a 3 por critério).","Confio na minha capacidade de aplicar {tema} mesmo diante de dificuldades."],esc:"Acertos (0 a 100%), rubrica de 0 a 3 e Likert de 1 a 5 para autoeficácia",src:"Participante e avaliador da tarefa",when:"antes (T0) e logo após o treinamento (T1)",r:["kfs"]},
+comportamento:{n:"Comportamento e transferência",def:"Aplicação do que foi aprendido no contexto real. Depende do participante, do design e do ambiente de transferência (Baldwin e Ford, 1988).",ind:["Frequência de aplicação","Qualidade da aplicação","Oportunidade de praticar","Apoio do gestor e dos pares","Barreiras percebidas"],it:["Nos últimos 30 dias, com que frequência você aplicou {tema}? (nunca a sempre)","Tenho oportunidades de praticar {tema} no meu dia a dia.","Meu gestor ou parceiro incentiva a aplicação de {tema}.","Avaliação por pares ou gestor: a pessoa aplica {tema} com qualidade.","Que obstáculos impediram você de aplicar {tema}? (aberta)"],esc:"Likert de 1 a 5, frequência de 1 a 5 e perguntas abertas",src:"Participante, gestor e pares (convém ouvir mais de uma fonte)",when:"follow-up de 30 a 90 dias",r:["abb","bam","bf","blu","bur"]},
+resultados:{n:"Resultados",def:"Mudança em indicadores da organização ou da comunidade ligados ao comportamento novo. Defina os indicadores antes do treinamento.",ind:["Indicador de desempenho vinculado ao objetivo","Variação em relação à linha de base","Comparação com grupo de referência"],it:["Escolha de 1 a 3 indicadores já existentes ligados a {tema} e registre o valor na linha de base e nos follow-ups.","Pergunta ao gestor: que mudanças você observou na equipe relacionadas a {tema}? (aberta, com exemplos)"],esc:"A unidade do próprio indicador",src:"Registros organizacionais e gestores",when:"follow-up de 3 a 12 meses",r:["kk"]},
+roi:{n:"Retorno e custo-efetividade",def:"Relação entre benefícios monetizados e custos, depois de isolar o efeito do treinamento (Phillips, 1997).",ind:["Custo total (desenvolvimento, entrega, plataforma, tempo dos participantes)","Benefício monetizado","ROI (%) e razão benefício-custo","Custo por unidade de ganho"],it:["Levantamento de custos diretos e indiretos do treinamento sobre {tema}.","Estimativa do valor monetário da melhoria no indicador, com fator de isolamento do efeito."],esc:"Unidade monetária e porcentagem",src:"Finanças e registros",when:"após o follow-up de resultados",r:["phi","lev"]},
+processo:{n:"Processo (execução)",def:"Fidelidade da execução ao plano: o que foi entregue, para quem e com que adesão (Stufflebeam).",ind:["Taxa de conclusão","Presença","Conteúdo entregue em relação ao planejado","Tempo e carga horária"],it:["Registro por sessão: conteúdo previsto e entregue, duração e desvios.","Lista de presença e engajamento nas atividades."],esc:"Contagens e porcentagens",src:"Registros da plataforma e do facilitador",when:"durante o treinamento",r:[]}
+};
+const NEED={reacao:1,aprendizagem:2,comportamento:3,resultados:4,roi:4};
+const ST=["Só pós","Pré e pós","Pré, pós e follow-up","Quase-experimental","Experimental"];
+
+const PN={formativa:"Melhorar (formativa)",somativa:"Decidir (somativa)",contas:"Prestar contas",conhecimento:"Gerar conhecimento"};
+const M=[
+["kirk","Kirkpatrick","Espinha","Estrutura simples em quatro níveis; bom ponto de partida.","Descreve níveis, mas não explica causas.",["kk","kau"]],
+["phil","Phillips (ROI)","Espinha","Justificativa financeira de treinamento caro ou estratégico.","Exige isolar o efeito do treinamento e monetizar benefícios.",["phi","lev"]],
+["kauf","Kaufman e Keller","Espinha","Quando há resultado esperado para a comunidade ou a sociedade, como em stakeholders externos.","O nível social é difícil e demorado de medir.",["kau"]],
+["holt","Holton","Explicativa","Entender por que funcionou, com motivação, capacidade e ambiente como variáveis.","Mais complexo de operacionalizar.",["hol"]],
+["bf","Baldwin e Ford","Explicativa","Foco em transferência: participante, design e ambiente.","Menos voltado a resultados organizacionais.",["bf","blu"]],
+["impact","IMPACT (Abbad)","Explicativa","Contexto brasileiro, com escalas de impacto no trabalho e suporte à transferência.","Pensado para treinamento no trabalho; exige adaptação a stakeholders externos.",["abb","bam"]],
+["cipp","CIPP","Programa","Avaliar contexto, plano, execução e produto do programa.","Mais amplo que um único treinamento.",["stu"]],
+["scm","Success Case Method","Complemento","Poucos participantes, ou necessidade de entender casos de maior e menor sucesso.","Não estima efeito médio.",["bri"]],
+["real","Avaliação realista","Complemento","Públicos diversos: o que funciona, para quem e em que condições.","Exige teoria do programa explícita.",["paw"]],
+["contr","Análise de contribuição","Complemento","Sem grupo de comparação, mas é preciso argumentar contribuição plausível.","Dá evidência de contribuição, não prova causal.",["may"]],
+["dev","Avaliação desenvolvimental","Complemento","Treinamento novo ou inovador, ainda em formatação.","Pouco padronizada; difícil comparar edições.",["pat"]]
+];
+function rec(a){const hi=LV.indexOf(a.level)>=2;let r=a.level==="roi"?["kirk","phil"]:["kirk"];
+ if(a.why==="yes")r.push("holt");if(hi)r.push("impact");if(a.process==="yes")r.push("cipp");
+ if(a.why==="yes"||a.n==="small")r.push("scm");if(a.compare==="none"&&LV.indexOf(a.level)>=3)r.push("contr");return r}
+let sel=new Set(),selKey="";
+function plan(a){
+ let d,s,refs=["scc"],when,threats,analysis=[],notes=[],extra=[];
+ if(a.level==="reacao"){s=1;d="Pós-teste com questionário de reação e utilidade";refs=["all","kk"];
+  when=["Durante: pulso rápido de dificuldades (se formativa)","Logo após o treinamento: reação e utilidade"];
+  threats=["Viés de aquiescência e de desejabilidade social","Baixa taxa de resposta"];
+  analysis=["Estatística descritiva por item e por turma","Compare edições do mesmo treinamento para orientar ajustes"];}
+ else if(a.compare==="random"){s=5;d="Experimento com grupo de espera (waitlist)";
+  when=["T0: linha de base nos dois grupos","T1: logo após o treinamento do grupo 1","T2: follow-up de 30 a 90 dias","Depois: o grupo de espera recebe o treinamento"];
+  threats=["Contaminação entre grupos","Atrito (perda de participantes)","Efeito do teste"];
+  analysis=["Compare os grupos no pós, controlando a linha de base (ANCOVA ou regressão)","Tamanho de efeito (d de Cohen ou g de Hedges) com intervalo de confiança"];refs=["scc","mor","coh"];}
+ else if(a.compare==="quasi"){s=4;d="Quase-experimental: pré e pós com grupo de comparação";
+  when=["T0: linha de base nos dois grupos","T1: logo após o treinamento","T2: follow-up de 30 a 90 dias","T3 (opcional): 6 a 12 meses para impacto e retenção"];
+  threats=["Seleção (grupos diferentes desde o início)","História (eventos externos que afetam só um grupo)","Regressão à média","Atrito"];
+  analysis=["Diferença-em-diferenças ou regressão com covariáveis de linha de base","Teste de tendências paralelas pré-treinamento, quando houver mais de uma medida anterior","Tamanho de efeito ajustado ao delineamento"];refs=["scc","mor","coh"];}
+ else if(a.follow==="yes"){s=3;d="Pré-teste, pós-teste e follow-up (sem grupo de comparação)";
+  when=["T0: linha de base (conhecimento, autoeficácia, comportamento atual)","T1: logo após o treinamento","T2: follow-up de 30 a 90 dias (transferência)","T3 (opcional): 6 a 12 meses"];
+  threats=["História e maturação","Efeito do teste","Regressão à média","Atrito entre T1 e T2"];
+  analysis=["Modelos de medidas repetidas (ANOVA ou modelo misto) para T0, T1 e T2","Tamanho de efeito para delineamento pré-pós (Morris e DeShon)","Análise por subgrupos: quem se beneficia mais"];refs=["bf","blu","mor","coh","how"];}
+ else{s=2;d="Pré-teste e pós-teste (sem grupo de comparação)";
+  when=["T0: linha de base","T1: logo após o treinamento"];
+  threats=["História e maturação","Efeito do teste","Viés de mudança de referencial (response shift) em autorrelatos","Regressão à média"];
+  analysis=["Teste t pareado (ou Wilcoxon) e tamanho de efeito para medidas repetidas","Em autorrelato, considere o pré-teste retrospectivo (then-test) como complemento"];refs=["mor","coh","how"];}
+ if(a.n==="small")notes.push("Com menos de 15 participantes, os testes têm pouco poder. Prefira estatística descritiva, intervalos de confiança por bootstrap e testes não paramétricos, e não generalize.");
+ if(a.why==="yes"||a.n==="small")extra.push(["Complemento qualitativo: Success Case Method","Entreviste os casos de maior e de menor sucesso para entender os fatores que ajudaram ou impediram a aplicação.","bri"]);
+ if(a.level==="roi")extra.push(["Análise de ROI","Isole o efeito do treinamento (grupo de comparação, estimativas dos participantes ou análise de tendência) antes de monetizar. ROI = (benefícios − custos) / custos. Para resultados não monetizáveis, use custo-efetividade.","phi"]);
+ const gap=s<NEED[a.level];
+ if(gap)notes.unshift("O delineamento possível é mais fraco do que o nível de resultado pedido exige. Os dados vão mostrar associação e mudança ao longo do tempo, mas não permitem afirmar que o treinamento causou o resultado. Registre isso no relatório ou busque um grupo de comparação.");
+ if(a.purposes.includes("formativa"))notes.push("Para melhoria contínua, dê retorno dos dados à equipe após cada edição e registre os ajustes feitos.");
+ if(a.purposes.includes("contas"))notes.push("Para prestar contas, combine com o financiador ou gestor, antes de começar, quais indicadores e metas serão usados.");
+ const lv=a.levels;
+ lv.forEach(l=>INS[l].r.forEach(r=>refs.push(r)));
+ extra.forEach(e=>refs.push(e[2]));
+ refs.push("art");
+ return{d,s,need:NEED[a.level],gap,when,threats,analysis,notes,extra,lv,refs:[...new Set(refs)]};
+}
+const form=document.getElementById("q"),out=document.getElementById("out");
+const pri={};
+form.innerHTML=`<fieldset><legend>Sobre o treinamento</legend><p class="help">Usado para sugerir métricas e itens de instrumento sob medida.</p>
+<label class="fl">Tema<input id="theme" type="text" maxlength="300" placeholder="Ex.: Gestão de projetos para parceiros comunitários"></label>
+<label class="fl">Público<input id="audience" type="text" maxlength="300" placeholder="Ex.: gestores de ONGs parceiras"></label>
+<label class="fl">Objetivos de aprendizagem<textarea id="goals" rows="3" maxlength="1200" placeholder="O que o participante deve saber ou fazer ao final?"></textarea></label></fieldset>`+Q.map(q=>`<fieldset><legend>${q.t}</legend><p class="help">${q.h}</p>${q.o.map(o=>`<div class="opt"><label><input type="${q.m?"checkbox":"radio"}" name="${q.id}" value="${o[0]}"><span>${o[1]}${o[2]?`<small>${o[2]}</small>`:""}</span></label>${q.m?`<select data-pri="${q.id}:${o[0]}" aria-label="Prioridade"><option value="alta">Prioridade alta</option><option value="media">Média</option><option value="baixa">Baixa</option></select>`:""}</div>`).join("")}</fieldset>`).join("");
+let last="";
+function answers(){const a={};Q.forEach(q=>{const c=[...form.querySelectorAll(`input[name=${q.id}]:checked`)].map(x=>x.value);if(c.length)a[q.id]=q.m?c:c[0]});return a}
+const gp=k=>pri[k]||"alta",PL={alta:"alta",media:"média",baixa:"baixa"};
+const md=s=>{const e=x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;");let h="",ul=0;for(const l of s.split("\n")){const t=e(l).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");if(/^\s*[-*] /.test(t)){if(!ul){h+="<ul>";ul=1}h+="<li>"+t.replace(/^\s*[-*] /,"")+"</li>";continue}if(ul){h+="</ul>";ul=0}if(/^#{1,4} /.test(t))h+="<h4>"+t.replace(/^#+ /,"")+"</h4>";else if(t.trim())h+="<p>"+t+"</p>"}return h+(ul?"</ul>":"")};
+let ai={busy:0,txt:"",err:"",code:""};
+function render(f){
+ const raw=answers(),k=Object.keys(raw).length;
+ if(k<Q.length){out.innerHTML=`<div id="empty"><strong>Sua recomendação aparece aqui</strong>Faltam ${Q.length-k} ${Q.length-k===1?"resposta":"respostas"}.</div>`;return}
+ const a={...raw,purposes:raw.purpose||[],levels:LV.filter(l=>(raw.level||[]).includes(l))};
+ const rel=a.levels.filter(l=>gp("level:"+l)!=="baixa");a.level=(rel.length?rel:a.levels).slice(-1)[0];
+ a.purpose=a.purposes.includes("conhecimento")?"conhecimento":a.purposes[0];
+ const val=id=>(document.getElementById(id)||{}).value||"";a.theme=val("theme");a.audience=val("audience");a.goals=val("goals");
+ const p=plan(a);
+ if(JSON.stringify([raw,pri])!==selKey){selKey=JSON.stringify([raw,pri]);sel=new Set(rec(a))}
+ const refs=[...new Set([...p.refs,...M.filter(m=>sel.has(m[0])).flatMap(m=>m[5])])];
+ const mods=`<h3>Modelo de avaliação</h3><p class="cap">Sugestão para as suas respostas. Marque ou desmarque para montar a combinação que preferir.</p>${M.map(m=>`<label class="mod"><input type="checkbox" data-m="${m[0]}" ${sel.has(m[0])?"checked":""}><span><b>${m[1]}</b> <em>${m[2]}</em><small>${m[3]} Limite: ${m[4]}</small></span></label>`).join("")}${sel.size?"":`<div class="warn">Nenhum modelo selecionado. Escolha ao menos um para orientar o que medir.</div>`}`;
+ const rk={alta:0,media:1,baixa:2},L=x=>x.map(i=>`<li>${i}</li>`).join(""),T=(a.theme||"").trim()||"[tema do treinamento]",th=x=>x.replace(/\{tema\}/g,T);
+ const blk=(d,pr)=>`<details class="mt" open><summary><b>${d.n}</b>${pr?` <em>prioridade ${PL[pr]}</em>`:""}</summary><p>${d.def}</p><p><b>Indicadores</b></p><ul>${L(d.ind)}</ul><p><b>Itens-modelo</b></p><ol>${L(d.it.map(th))}</ol><p class="cap">Escala: ${d.esc}. Fonte: ${d.src}. Momento: ${d.when}.</p></details>`;
+ const meas=[...a.levels].sort((x,y)=>rk[gp("level:"+x)]-rk[gp("level:"+y)]).map(l=>blk(INS[l],gp("level:"+l))).join("")+(a.process==="yes"?blk(INS.processo):"");
+ const aiSec=`<h3>Instrumento completo com IA</h3><p class="cap">Gera métricas, questionários de pré, pós e follow-up, rubrica e plano de análise para o tema informado, com base nas suas escolhas. Revise o resultado antes de aplicar.</p><div class="btns"><input id="code" type="password" placeholder="Código de acesso (se exigido)" value="${ai.code}" autocomplete="off" aria-label="Código de acesso"><button type="button" id="gen" ${ai.busy?"disabled":""}>${ai.busy?"Gerando…":"Gerar instrumento com IA"}</button></div>${ai.err?`<div class="warn">${ai.err}</div>`:""}${ai.txt?`<div class="aiout">${md(ai.txt)}</div><div class="btns"><button type="button" class="ghost" id="cpai">Copiar instrumento</button></div>`:""}`;
+ const rs=a.purposes.includes("conhecimento")?"yes":a.research,must=rs!=="no";
+ const eth=`<div class="eth ${must?"":"soft"}"><strong class="t">${must?(rs==="yes"?"Necessário passar pelo CEP/UFU":"Trate como necessário: submeta ao CEP/UFU"):"Avaliação interna: confirme se precisa do CEP"}</strong>
+ ${must?`<p>Pesquisa que coleta dados com pessoas, direta ou indiretamente, deve ser submetida ao Comitê de Ética em Pesquisa pela Plataforma Brasil (Resoluções CNS 466/2012 e 510/2016). Segundo a cartilha do CEP/UFU, a coleta só pode ser executada <b>depois do parecer de aprovação</b>.</p>
+ <ul><li>${rs==="unsure"?"Se houver chance de usar os dados em pesquisa, submeta antes de começar a coletar. Decidir depois pode inviabilizar o uso dos dados.":"Inclua a submissão ao CEP no cronograma, antes de T0. O CEP/UFU trabalha com calendário e prazos de submissão."}</li>
+ <li>Prepare o projeto, os instrumentos de coleta e o Termo de Consentimento Livre e Esclarecido (TCLE), ou a justificativa de dispensa.</li>
+ <li>Algumas situações não são avaliadas pelo sistema CEP/Conep (Res. 510/2016, art. 1º), como pesquisa de opinião pública com participantes não identificados. O enquadramento é decidido com o CEP.</li></ul>`
+ :`<p>Se o uso dos dados for só interno, para gerir e melhorar o treinamento, e não houver intenção de publicar ou apresentar resultados, a avaliação pode não configurar pesquisa. Quem decide o enquadramento é o CEP, então confirme com o CEP/UFU antes de começar.</p>
+ <ul><li>Se mudar de ideia e quiser usar os dados em pesquisa, será preciso submeter ao CEP antes de coletar.</li></ul>`}
+ <p>Em qualquer caso, informe os participantes sobre quais dados serão coletados e para quê, e siga a LGPD (Lei 13.709/2018). Orientações e calendário: <a href="https://www.propp.ufu.br/cep" target="_blank" rel="noopener">propp.ufu.br/cep</a>.</p></div>`;
+ const meter=ST.map((n,i)=>`<i class="${i<p.s?"on":""} ${i+1===p.need?"need":""}" title="${n}"></i>`).join("");
+ const li=x=>x.map(i=>`<li>${i}</li>`).join("");
+ out.innerHTML=`
+ <h2>${p.d}</h2>
+ <span class="tag">Resultados: ${a.levels.map(l=>LN[l]).join(", ")}</span><span class="tag">${a.purposes.map(x=>PN[x]).join(" + ")}</span>
+ ${eth}
+ ${mods}
+ <h3>Força do delineamento</h3>
+ <div class="meter" role="img" aria-label="Força ${p.s} de 5; necessária ${p.need} de 5">${meter}</div>
+ <p class="cap">Preenchido: força deste delineamento (${ST[p.s-1]}). Marca preta: força mínima para sustentar o nível de resultado escolhido.</p>
+ ${p.gap?"":`<div class="okbox">O delineamento é compatível com o nível de resultado escolhido.</div>`}
+ ${p.notes.map(n=>`<div class="warn">${n}</div>`).join("")}
+ <h3>Momentos de coleta</h3><ul>${li(p.when)}</ul>
+ <h3>O que medir</h3>${meas}
+ <p class="cap">Meça também características do participante (motivação, conhecimento prévio) e do ambiente de transferência, pois explicam diferenças de resultado entre pessoas.</p>
+ ${aiSec}
+ <h3>Como analisar</h3><ul>${li(p.analysis)}</ul>
+ ${p.extra.map(e=>`<h3>${e[0]}</h3><p>${e[1]}</p>`).join("")}
+ <h3>Ameaças à validade a registrar</h3><ul>${li(p.threats)}</ul>
+ <h3>Referências</h3><ol class="refs">${refs.map(r=>`<li>${R[r]}</li>`).join("")}</ol>
+ <div class="btns"><button type="button" id="cp">Copiar plano</button><button type="button" class="ghost" id="pr">Imprimir ou salvar em PDF</button></div>`;
+ out.querySelectorAll("[data-m]").forEach(c=>c.onchange=()=>{c.checked?sel.add(c.dataset.m):sel.delete(c.dataset.m);render(c.dataset.m)});
+ if(f){const e=out.querySelector(`[data-m="${f}"]`);if(e)e.focus()}
+ const g=document.getElementById("gen");
+ if(g)g.onclick=async()=>{if(!a.theme.trim()){ai.err="Informe o tema do treinamento no início do formulário.";render();return}
+  ai.code=document.getElementById("code").value;ai.busy=1;ai.err="";render();
+  try{const r=await fetch("/api/instrumento",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({tema:a.theme,publico:a.audience,objetivos:a.goals,codigo:ai.code,
+   propositos:a.purposes.map(x=>PN[x]+" (prioridade "+PL[gp("purpose:"+x)]+")"),niveis:a.levels.map(l=>LN[l]+" (prioridade "+PL[gp("level:"+l)]+")"),
+   delineamento:p.d,momentos:p.when,modelos:M.filter(m=>sel.has(m[0])).map(m=>m[1]),n:a.n,comparacao:a.compare,processo:a.process})});
+   const d=await r.json();if(!r.ok)throw new Error(d.erro||"Falha ao gerar.");ai.txt=d.texto}catch(e){ai.err=e.message}
+  ai.busy=0;render()};
+ const ca=document.getElementById("cpai");if(ca)ca.onclick=e=>navigator.clipboard.writeText(ai.txt).then(()=>{e.target.textContent="Instrumento copiado"});
+ document.getElementById("pr").onclick=()=>window.print();
+ document.getElementById("cp").onclick=e=>{
+  const t=[p.d,"",must?"Ética: submeter ao CEP/UFU (Plataforma Brasil) e coletar só após o parecer de aprovação.":"Ética: confirmar com o CEP/UFU se a avaliação interna precisa de apreciação ética.","","Modelos: "+(M.filter(m=>sel.has(m[0])).map(m=>m[1]).join(", ")||"não definido"),"","Momentos de coleta:",...p.when.map(x=>"- "+x),"","Análise:",...p.analysis.map(x=>"- "+x),"","Ameaças à validade:",...p.threats.map(x=>"- "+x),"","Referências:",...refs.map(r=>R[r])].join("\n");
+  navigator.clipboard.writeText(t).then(()=>{e.target.textContent="Plano copiado"},()=>{e.target.textContent="Não foi possível copiar"});
+ };
+}
+form.addEventListener("change",e=>{if(e.target.dataset.pri)pri[e.target.dataset.pri]=e.target.value;render()});form.addEventListener("input",e=>{if(e.target.matches("#theme,#audience,#goals"))render()});
+render();
+</script>
+</body>
+</html>
