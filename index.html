@@ -243,11 +243,31 @@ function render(f){
  const g=document.getElementById("gen");
  if(g)g.onclick=async()=>{if(!a.theme.trim()){ai.err="Informe o tema do treinamento no início do formulário.";render();return}
   ai.code=document.getElementById("code").value;ai.busy=1;ai.err="";render();
-  try{const r=await fetch("/api/instrumento",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({tema:a.theme,publico:a.audience,objetivos:a.goals,codigo:ai.code,
+  try{
+  const r=await fetch("/api/instrumento",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({tema:a.theme,publico:a.audience,objetivos:a.goals,codigo:ai.code,
    propositos:a.purposes.map(x=>PN[x]+" (prioridade "+PL[gp("purpose:"+x)]+")"),niveis:a.levels.map(l=>LN[l]+" (prioridade "+PL[gp("level:"+l)]+")"),
    delineamento:p.d,momentos:p.when,modelos:M.filter(m=>sel.has(m[0])).map(m=>m[1]),n:a.n,comparacao:a.compare,processo:a.process})});
-   const d=await r.json();if(!r.ok)throw new Error(d.erro||"Falha ao gerar.");ai.txt=d.texto}catch(e){ai.err=e.message}
+
+  if(!r.ok){
+    const ct=r.headers.get("content-type")||"";
+    if(ct.includes("application/json")){const d=await r.json();throw new Error(d.erro||"Falha ao gerar.");}
+    const txt=await r.text();console.error("Erro do servidor:",txt);
+    throw new Error("Erro no servidor. Veja os logs do Vercel.");
+  }
+
+  const blob=await r.blob();
+  const url=URL.createObjectURL(blob);
+  const a2=document.createElement("a");
+  a2.href=url;a2.download="instrumento.docx";a2.click();
+  URL.revokeObjectURL(url);
+  ai.txt="";  // limpa o texto antigo, já que agora o resultado é o arquivo
+  }catch(e){ai.err=e.message}
   ai.busy=0;render()};
+  #try{const r=await fetch("/api/instrumento",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({tema:a.theme,publico:a.audience,objetivos:a.goals,codigo:ai.code,
+   #propositos:a.purposes.map(x=>PN[x]+" (prioridade "+PL[gp("purpose:"+x)]+")"),niveis:a.levels.map(l=>LN[l]+" (prioridade "+PL[gp("level:"+l)]+")"),
+   #delineamento:p.d,momentos:p.when,modelos:M.filter(m=>sel.has(m[0])).map(m=>m[1]),n:a.n,comparacao:a.compare,processo:a.process})});
+   #const d=await r.json();if(!r.ok)throw new Error(d.erro||"Falha ao gerar.");ai.txt=d.texto}catch(e){ai.err=e.message}
+  #ai.busy=0;render()};
  const ca=document.getElementById("cpai");if(ca)ca.onclick=e=>navigator.clipboard.writeText(ai.txt).then(()=>{e.target.textContent="Instrumento copiado"});
  document.getElementById("pr").onclick=()=>window.print();
  document.getElementById("cp").onclick=e=>{
