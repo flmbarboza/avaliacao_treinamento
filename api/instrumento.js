@@ -89,7 +89,6 @@ module.exports = async (req, res) => {
 
     // Formato OpenAI: choices[0].message.content
     const texto = d.choices?.[0]?.message?.content || "";
-    #return res.status(200).json({ texto });
     const linhas = texto.split("\n").filter((l) => l.trim());
     const children = [
       new Paragraph({ text: "Instrumento de Avaliação", heading: HeadingLevel.TITLE }),
