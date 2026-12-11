@@ -13,26 +13,24 @@
 *{box-sizing:border-box}
 html{color-scheme:light}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
-header{max-width:1120px;margin:0 auto;padding:48px 24px 8px}
-h1{font:600 clamp(30px,5vw,48px)/1.1 var(--serif);margin:0 0 12px;max-width:18ch;letter-spacing:-.01em}
-header p{margin:0;color:var(--mute);max-width:60ch}
-main{max-width:1120px;margin:0 auto;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:start}
-@media(max-width:860px){main{grid-template-columns:1fr}}
+header{max-width:860px;margin:0 auto;padding:48px 24px 8px}
+h1{font:600 clamp(30px,5vw,48px)/1.1 var(--serif);margin:0 0 12px;max-width:22ch;letter-spacing:-.01em}
+header p{margin:0;color:var(--mute);max-width:65ch}
+main{max-width:860px;margin:0 auto;padding:24px;display:grid;grid-template-columns:1fr;gap:32px;align-items:start}
 fieldset{border:0;margin:0 0 28px;padding:0}
 legend{font:600 20px/1.25 var(--serif);padding:0;margin-bottom:4px}
-.help{margin:0 0 10px;color:var(--mute);font-size:14px;max-width:56ch}
+.help{margin:0 0 10px;color:var(--mute);font-size:14px;max-width:65ch}
 .opt{margin:6px 0}
 .opt input{position:absolute;opacity:0}
 .opt span{display:block;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:6px;cursor:pointer}
 .opt small{display:block;color:var(--mute);font-size:13px}
 .opt input:checked+span{border-color:var(--blue);background:var(--blue-soft);box-shadow:inset 3px 0 0 var(--blue)}
 .opt input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
-aside{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
-@media(max-width:860px){aside{position:static}}
+aside{position:static;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px}
 #empty{color:var(--mute)}
 #empty strong{display:block;font:600 20px var(--serif);color:var(--ink);margin-bottom:4px}
 h2{font:600 26px/1.2 var(--serif);margin:0 0 6px}
-h3{font:600 16px var(--sans);margin:22px 0 6px}
+h3{font:600 17px var(--sans);margin:24px 0 6px}
 .tag{display:inline-block;font-size:13px;color:var(--blue);background:var(--blue-soft);border-radius:4px;padding:2px 8px;margin:0 6px 6px 0}
 .meter{display:flex;gap:4px;margin:12px 0 6px}
 .meter i{flex:1;height:10px;background:var(--line);border-radius:2px;position:relative}
@@ -42,14 +40,16 @@ h3{font:600 16px var(--sans);margin:22px 0 6px}
 .warn{background:var(--warn-soft);border-left:3px solid var(--warn);padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0;font-size:14px}
 .okbox{border-left:3px solid var(--ok);background:#E5F3EB;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0;font-size:14px}
 ul,ol{margin:6px 0;padding-left:20px}
-li{margin:3px 0}
+li{margin:4px 0}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}
 th{font-weight:600;white-space:nowrap}
 .fl{display:block;font-size:14px;margin:8px 0}.fl input,.fl textarea,#code{display:block;width:100%;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);margin-top:3px}#code{width:auto;flex:1;min-width:160px;margin:0}
 .opt{display:flex;gap:8px;align-items:stretch}.opt label{flex:1;position:relative;display:block}.opt select{display:none;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}.opt:has(input:checked) select{display:block}
 details.mt{border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:8px 0;font-size:14px}details.mt summary{cursor:pointer}details.mt em{font-style:normal;font-size:12px;color:var(--blue);background:var(--blue-soft);border-radius:4px;padding:1px 6px}
-.aiout{border-top:2px solid var(--blue);margin-top:12px;font-size:14px}.aiout h4{font:600 17px var(--serif);margin:16px 0 4px}
+.aiout{border-top:2px solid var(--blue);margin-top:16px;padding-top:8px;font-size:15px;line-height:1.6}
+.aiout h4{font:600 19px var(--serif);margin:20px 0 6px;color:var(--blue)}
+.aiout h5{font:600 15px var(--sans);margin:14px 0 4px;color:var(--ink)}
 .eth{border:1px solid var(--blue);border-radius:8px;padding:14px 16px;margin:16px 0;background:var(--blue-soft);font-size:14px}
 .eth.soft{border-color:var(--line);background:var(--paper)}
 .eth strong.t{display:block;font:600 18px var(--serif);margin-bottom:4px}
@@ -63,8 +63,9 @@ details.mt{border:1px solid var(--line);border-radius:6px;padding:8px 12px;margi
 .btns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
 button{font:500 15px var(--sans);padding:9px 16px;border-radius:6px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
 button.ghost{background:transparent;color:var(--blue)}
+button:disabled{opacity:.65;cursor:wait}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-footer{max-width:1120px;margin:0 auto;padding:0 24px 40px;font-size:13px;color:var(--mute)}
+footer{max-width:860px;margin:0 auto;padding:0 24px 40px;font-size:13px;color:var(--mute)}
 @media print{header p,form,.btns,footer{display:none}main{display:block}aside{border:0;padding:0;position:static}body{background:#fff}}
 </style>
 </head>
@@ -188,10 +189,24 @@ form.innerHTML=`<fieldset><legend>Sobre o treinamento</legend><p class="help">Us
 <label class="fl">Tema<input id="theme" type="text" maxlength="300" placeholder="Ex.: Gestão de projetos para parceiros comunitários"></label>
 <label class="fl">Público<input id="audience" type="text" maxlength="300" placeholder="Ex.: gestores de ONGs parceiras"></label>
 <label class="fl">Objetivos de aprendizagem<textarea id="goals" rows="3" maxlength="1200" placeholder="O que o participante deve saber ou fazer ao final?"></textarea></label></fieldset>`+Q.map(q=>`<fieldset><legend>${q.t}</legend><p class="help">${q.h}</p>${q.o.map(o=>`<div class="opt"><label><input type="${q.m?"checkbox":"radio"}" name="${q.id}" value="${o[0]}"><span>${o[1]}${o[2]?`<small>${o[2]}</small>`:""}</span></label>${q.m?`<select data-pri="${q.id}:${o[0]}" aria-label="Prioridade"><option value="alta">Prioridade alta</option><option value="media">Média</option><option value="baixa">Baixa</option></select>`:""}</div>`).join("")}</fieldset>`).join("");
-let last="";
 function answers(){const a={};Q.forEach(q=>{const c=[...form.querySelectorAll(`input[name=${q.id}]:checked`)].map(x=>x.value);if(c.length)a[q.id]=q.m?c:c[0]});return a}
 const gp=k=>pri[k]||"alta",PL={alta:"alta",media:"média",baixa:"baixa"};
-const md=s=>{const e=x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;");let h="",ul=0;for(const l of s.split("\n")){const t=e(l).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");if(/^\s*[-*] /.test(t)){if(!ul){h+="<ul>";ul=1}h+="<li>"+t.replace(/^\s*[-*] /,"")+"</li>";continue}if(ul){h+="</ul>";ul=0}if(/^#{1,4} /.test(t))h+="<h4>"+t.replace(/^#+ /,"")+"</h4>";else if(t.trim())h+="<p>"+t+"</p>"}return h+(ul?"</ul>":"")};
+const md=s=>{
+  const e=x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  let h="",ul=0,ol=0;
+  const close=()=>{if(ul){h+="</ul>";ul=0}if(ol){h+="</ol>";ol=0}};
+  for(const l of s.split("\n")){
+    const t=e(l).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+    if(/^\s*[-*] /.test(t)){if(ol){h+="</ol>";ol=0}if(!ul){h+="<ul>";ul=1}h+="<li>"+t.replace(/^\s*[-*] /,"")+"</li>";continue}
+    if(/^\s*\d+\.\s+/.test(t)){if(ul){h+="</ul>";ul=0}if(!ol){h+="<ol>";ol=1}h+="<li>"+t.replace(/^\s*\d+\.\s+/,"")+"</li>";continue}
+    close();
+    if(/^### /.test(t))h+="<h5>"+t.replace(/^### /,"")+"</h5>";
+    else if(/^#{1,4} /.test(t))h+="<h4>"+t.replace(/^#+ /,"")+"</h4>";
+    else if(t.trim())h+="<p>"+t+"</p>";
+  }
+  close();
+  return h;
+};
 let ai={busy:0,txt:"",err:"",code:""};
 function render(f){
  const raw=answers(),k=Object.keys(raw).length;
@@ -207,7 +222,7 @@ function render(f){
  const rk={alta:0,media:1,baixa:2},L=x=>x.map(i=>`<li>${i}</li>`).join(""),T=(a.theme||"").trim()||"[tema do treinamento]",th=x=>x.replace(/\{tema\}/g,T);
  const blk=(d,pr)=>`<details class="mt" open><summary><b>${d.n}</b>${pr?` <em>prioridade ${PL[pr]}</em>`:""}</summary><p>${d.def}</p><p><b>Indicadores</b></p><ul>${L(d.ind)}</ul><p><b>Itens-modelo</b></p><ol>${L(d.it.map(th))}</ol><p class="cap">Escala: ${d.esc}. Fonte: ${d.src}. Momento: ${d.when}.</p></details>`;
  const meas=[...a.levels].sort((x,y)=>rk[gp("level:"+x)]-rk[gp("level:"+y)]).map(l=>blk(INS[l],gp("level:"+l))).join("")+(a.process==="yes"?blk(INS.processo):"");
- const aiSec=`<h3>Instrumento completo com IA</h3><p class="cap">Gera métricas, questionários de pré, pós e follow-up, rubrica e plano de análise para o tema informado, com base nas suas escolhas. Revise o resultado antes de aplicar.</p><div class="btns"><input id="code" type="password" placeholder="Código de acesso (se exigido)" value="${ai.code}" autocomplete="off" aria-label="Código de acesso"><button type="button" id="gen" ${ai.busy?"disabled":""}>${ai.busy?"Gerando…":"Gerar instrumento com IA"}</button></div>${ai.err?`<div class="warn">${ai.err}</div>`:""}${ai.txt?`<div class="aiout">${md(ai.txt)}</div><div class="btns"><button type="button" class="ghost" id="cpai">Copiar instrumento</button></div>`:""}`;
+ const aiSec=`<h3>Instrumento completo com IA</h3><p class="cap">Gera métricas, questionários de pré, pós e follow-up para todos os construtos e níveis escolhidos, além de rubrica e plano de análise. Revise antes de aplicar.</p><div class="btns"><input id="code" type="password" placeholder="Código de acesso (se exigido)" value="${ai.code}" autocomplete="off" aria-label="Código de acesso"><button type="button" id="gen" ${ai.busy?"disabled":""}>${ai.busy?"Gerando…":"Gerar instrumento com IA"}</button></div>${ai.err?`<div class="warn">${ai.err}</div>`:""}${ai.txt?`<div class="aiout">${md(ai.txt)}</div><div class="btns"><button type="button" class="ghost" id="cpai">Copiar instrumento</button></div>`:""}`;
  const rs=a.purposes.includes("conhecimento")?"yes":a.research,must=rs!=="no";
  const eth=`<div class="eth ${must?"":"soft"}"><strong class="t">${must?(rs==="yes"?"Necessário passar pelo CEP/UFU":"Trate como necessário: submeta ao CEP/UFU"):"Avaliação interna: confirme se precisa do CEP"}</strong>
  ${must?`<p>Pesquisa que coleta dados com pessoas, direta ou indiretamente, deve ser submetida ao Comitê de Ética em Pesquisa pela Plataforma Brasil (Resoluções CNS 466/2012 e 510/2016). Segundo a cartilha do CEP/UFU, a coleta só pode ser executada <b>depois do parecer de aprovação</b>.</p>
@@ -244,25 +259,14 @@ function render(f){
  if(g)g.onclick=async()=>{if(!a.theme.trim()){ai.err="Informe o tema do treinamento no início do formulário.";render();return}
   ai.code=document.getElementById("code").value;ai.busy=1;ai.err="";render();
   try{
-  const r=await fetch("/api/instrumento",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({tema:a.theme,publico:a.audience,objetivos:a.goals,codigo:ai.code,
-   propositos:a.purposes.map(x=>PN[x]+" (prioridade "+PL[gp("purpose:"+x)]+")"),niveis:a.levels.map(l=>LN[l]+" (prioridade "+PL[gp("level:"+l)]+")"),
-   delineamento:p.d,momentos:p.when,modelos:M.filter(m=>sel.has(m[0])).map(m=>m[1]),n:a.n,comparacao:a.compare,processo:a.process})});
-
-  if(!r.ok){
-    const ct=r.headers.get("content-type")||"";
-    if(ct.includes("application/json")){const d=await r.json();throw new Error(d.erro||"Falha ao gerar.");}
-    const txt=await r.text();console.error("Erro do servidor:",txt);
-    throw new Error("Erro no servidor. Veja os logs do Vercel.");
-  }
-
-  const blob=await r.blob();
-  const url=URL.createObjectURL(blob);
-  const a2=document.createElement("a");
-  a2.href=url;a2.download="instrumento.docx";a2.click();
-  URL.revokeObjectURL(url);
-  ai.txt="";  // limpa o texto antigo, já que agora o resultado é o arquivo
- }catch(e){ai.err=e.message}
- ai.busy=0;render()};
+   const r=await fetch("/api/instrumento",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({tema:a.theme,publico:a.audience,objetivos:a.goals,codigo:ai.code,
+    propositos:a.purposes.map(x=>PN[x]+" (prioridade "+PL[gp("purpose:"+x)]+")"),niveis:a.levels.map(l=>LN[l]+" (prioridade "+PL[gp("level:"+l)]+")"),
+    delineamento:p.d,momentos:p.when,modelos:M.filter(m=>sel.has(m[0])).map(m=>m[1]),n:a.n,comparacao:a.compare,processo:a.process})});
+   const d=await r.json();
+   if(!r.ok)throw new Error(d.erro||"Falha ao gerar.");
+   ai.txt=d.texto||"";
+  }catch(e){ai.err=e.message}
+  ai.busy=0;render()};
  const ca=document.getElementById("cpai");if(ca)ca.onclick=e=>navigator.clipboard.writeText(ai.txt).then(()=>{e.target.textContent="Instrumento copiado"});
  document.getElementById("pr").onclick=()=>window.print();
  document.getElementById("cp").onclick=e=>{
